@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
-public class EjemploPrincipal {
+public class EjercicioHibernate {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -442,10 +442,10 @@ public class EjemploPrincipal {
 
         for (Prestamo p : prestamos) {
             System.out.println("ID: " + p.getId() +
-                    " Usuario: " + p.getUsuario().getNombre() +
-                    " Libro: " + p.getEjemplar().getIsbn().getTitulo() +
-                    " Inicio: " + p.getFechaInicio() +
-                    " Devuelto: " + p.getFechaDevolucion());
+                    "Usuario: " + p.getUsuario().getNombre() +
+                    "Libro: " + p.getEjemplar().getIsbn().getTitulo() +
+                    "Inicio: " + p.getFechaInicio() +
+                    "Devuelto: " + p.getFechaDevolucion());
         }
     }
 
