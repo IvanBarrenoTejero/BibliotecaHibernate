@@ -162,7 +162,7 @@ public class EjercicioHibernate {
 
     private static void registrarLibro(Scanner sc, EntityManager em) {
         System.out.println("Escribe el ISBN:");
-        String isbn = sc.nextLine();
+        String isbn = sc.nextLine().trim();
 
         if (existeIsbn(em, isbn)) {
             System.out.println("Ya existe un libro con este ISBN");
@@ -206,9 +206,7 @@ public class EjercicioHibernate {
 
             switch (opcion) {
                 case 1 -> registrarEjemplares(sc, em);
-                case 2 -> {
-                    return;
-                }
+                case 2 -> {return;}
                 default -> System.out.println("Opción inválida");
             }
         }
@@ -280,7 +278,7 @@ public class EjercicioHibernate {
 
     private static void registrarUsuarios(Scanner sc, EntityManager em) {
         System.out.println("DNI:");
-        String dni = sc.nextLine();
+        String dni = sc.nextLine().trim();
 
         System.out.println("Nombre:");
         String nombre = sc.nextLine();
@@ -291,7 +289,7 @@ public class EjercicioHibernate {
         System.out.println("Password:");
         String password = sc.nextLine();
 
-        System.out.println("Tipo 1. normal | 2. administrador");
+        System.out.println("Tipo: 1.normal | 2.administrador");
         int eleccion = sc.nextInt();
         sc.nextLine();
         String tipo = (eleccion == 1) ? "normal" : "administrador";
@@ -343,9 +341,7 @@ public class EjercicioHibernate {
                 case 1 -> registrarPrestamos(sc, em);
                 case 2 -> registrarDevolucion(sc, em);
                 case 3 -> verTodosPrestamos(em);
-                case 4 -> {
-                    return;
-                }
+                case 4 -> {return;}
                 default -> System.out.println("Opción inválida");
             }
         }
@@ -442,10 +438,10 @@ public class EjercicioHibernate {
 
         for (Prestamo p : prestamos) {
             System.out.println("ID: " + p.getId() +
-                    "Usuario: " + p.getUsuario().getNombre() +
-                    "Libro: " + p.getEjemplar().getIsbn().getTitulo() +
-                    "Inicio: " + p.getFechaInicio() +
-                    "Devuelto: " + p.getFechaDevolucion());
+                    "\nUsuario: " + p.getUsuario().getNombre() +
+                    "\nLibro: " + p.getEjemplar().getIsbn().getTitulo() +
+                    "\nInicio: " + p.getFechaInicio() +
+                    "\nDevuelto: " + p.getFechaDevolucion() + "\n");
         }
     }
 
